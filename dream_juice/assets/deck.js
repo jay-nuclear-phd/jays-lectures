@@ -141,8 +141,19 @@
     ui.progress.style.width = ((cur + 1) / slides.length) * 100 + "%";
     if (!fromHash) history.replaceState(null, "", "#" + (cur + 1));
   }
-  const next = () => go(cur + 1);
-  const prev = () => go(cur - 1);
+  // class="step" 개체는 "다음"을 누를 때마다 하나씩 나타난다(편집 모드에서는 모두 보인다)
+  const stepsOf = (i) => Array.from(slides[i].querySelectorAll(".step"));
+  const showSteps = (i, on) => stepsOf(i).forEach((el) => el.classList.toggle("shown", on));
+  function next() {
+    const el = !editing && stepsOf(cur).find((e) => !e.classList.contains("shown"));
+    if (el) { el.classList.add("shown"); return; }
+    if (cur < slides.length - 1) { showSteps(cur + 1, false); go(cur + 1); }
+  }
+  function prev() {
+    const el = !editing && stepsOf(cur).filter((e) => e.classList.contains("shown")).pop();
+    if (el) { el.classList.remove("shown"); return; }
+    if (cur > 0) { showSteps(cur - 1, true); go(cur - 1); }
+  }
   function fromHash() {
     const n = parseInt(location.hash.replace(/[^0-9]/g, ""), 10);
     return isNaN(n) ? 0 : n - 1;
@@ -520,7 +531,7 @@
     doc.querySelectorAll(".slide").forEach((s) => { s.classList.remove("active"); s.removeAttribute("data-num"); });
     doc.querySelectorAll("[data-oid]").forEach((n) => {
       n.removeAttribute("data-oid");
-      n.classList.remove("is-editing", "is-selected");
+      n.classList.remove("is-editing", "is-selected", "shown");
       if (!n.getAttribute("class")) n.removeAttribute("class");
       if (!n.getAttribute("style")) n.removeAttribute("style");
     });

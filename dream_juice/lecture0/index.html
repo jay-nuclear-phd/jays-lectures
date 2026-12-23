@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/deck.css">
+<link rel="stylesheet" href="../assets/deck.css?v=2">
 </head>
 <body data-deck="lecture0">
 <div class="deck"><div class="stage">
@@ -23,13 +23,44 @@
   </div>
 </section>
 
-<!-- 2. 질문 -->
+<!-- 2. 멘토 소개 -->
+<section class="slide" style="padding-top:56px">
+  <div class="two layout" style="grid-template-columns: 400px 1fr; gap:56px; align-items:center; height:100%">
+    <img class="fig-img" src="img/mentor.jpg" alt="멘토 서정원" style="width:400px; height:540px; object-fit:cover; border-radius:20px">
+    <div class="stack" style="gap:22px">
+      <p class="kicker">멘토 소개</p>
+      <h2 style="font-size:56px">서정원</h2>
+      <p class="lead" style="font-size:28px"><b>배</b>우고 나<b>누</b>는 <b>사</b>람, <span class="hl-red" style="font-weight:800">배누사</span>로 활동하고 있습니다.</p>
+      <ul class="bullets" style="font-size:24px">
+        <li>세계 곳곳을 탐험했습니다.</li>
+        <li>지금은 지적 영역을 넓히기 위해 <b>연 100권 이상</b> 읽고 <b>매일 글을 씁니다</b>.</li>
+      </ul>
+      <div class="callout">
+        <p style="font-size:23px; line-height:1.6">앞으로 5주간 함께하게 되어 영광입니다.<br>서로가 <span class="mark">많이 배우는 시간</span>이 되었으면 좋겠습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 아이스 브레이킹: 주식투자 4행시 (누를 때마다 한 자씩) -->
+<section class="slide">
+  <p class="kicker">아이스 브레이킹</p>
+  <h2><span class="hl-red">주식투자</span>로 4행시를 지어 보겠습니다!</h2>
+  <div class="rows layout" style="gap:14px">
+    <div class="row step" style="grid-template-columns:84px 1fr; gap:26px; align-items:center; padding:10px 26px"><div class="num" style="width:68px; height:68px; font-size:40px">주</div><div><b style="font-size:34px">주말마다 시켜 먹던 치킨값을 모아서</b></div></div>
+    <div class="row step" style="grid-template-columns:84px 1fr; gap:26px; align-items:center; padding:10px 26px"><div class="num" style="width:68px; height:68px; font-size:40px">식</div><div><b style="font-size:34px">식탐을 꾹 참고 ETF를 샀더니</b></div></div>
+    <div class="row step" style="grid-template-columns:84px 1fr; gap:26px; align-items:center; padding:10px 26px"><div class="num" style="width:68px; height:68px; font-size:40px">투</div><div><b style="font-size:34px">투덜대던 아내가 계좌를 보고 하는 말</b></div></div>
+    <div class="row step" style="grid-template-columns:84px 1fr; gap:26px; align-items:center; padding:10px 26px"><div class="num" style="width:68px; height:68px; font-size:40px">자</div><div><b style="font-size:34px">“자기야~ 오늘은 <span class="hl-red" style="display:inline; font-size:inherit; color:var(--red-ink)">두 마리</span> 시켜!” 🍗🍗</b></div></div>
+  </div>
+</section>
+
+<!-- 4. 질문 -->
 <section class="slide center">
   <p class="lead muted">보험 · 복권 · 도박 · 환율 · 금 · 주식 · 부동산</p>
   <p class="big-statement" style="font-size:54px">세상에는 수많은 ‘투자’가 있다.<br>우리는 <span class="mark">어디에 투자해야 할까?</span></p>
 </section>
 
-<!-- 3. 기대값이란 -->
+<!-- 5. 기대값이란 -->
 <section class="slide">
   <p class="kicker">자산을 바라보는 기준</p>
   <h2><span class="hl-blue">기대값</span>(Expected Value)이란?</h2>
@@ -40,7 +71,31 @@
   </div>
 </section>
 
-<!-- 4. 세 가지 유형 -->
+<!-- 6. 기대값 예시 1: 동전 -->
+<section class="slide">
+  <p class="kicker">기대값 계산해 보기 ① 동전 던지기</p>
+  <h2>동전을 던져 돈을 따는 게임, <span class="hl-blue">할까 말까?</span></h2>
+  <div class="cards c2 layout">
+    <div class="card stat" style="gap:4px"><p style="font-size:24px; font-weight:700">🪙 앞면이 나오면</p><p class="v" style="font-size:56px; color:var(--red-ink)">−500원</p><p class="muted">확률 2분의 1</p></div>
+    <div class="card stat" style="gap:4px"><p style="font-size:24px; font-weight:700">🪙 뒷면이 나오면</p><p class="v" style="font-size:56px; color:var(--blue)">+1,000원</p><p class="muted">확률 2분의 1</p></div>
+  </div>
+  <p class="formula" style="font-size:36px; padding:22px 28px">(−500원 × ½) + (1,000원 × ½) = <span class="hl-blue">+250원</span></p>
+  <div class="callout"><p style="font-size:24px; line-height:1.6">한 번 던질 때마다 <b>평균 250원을 버는</b> 게임이다. 100번 던지면 평균 25,000원을 번다.<br>한두 번은 잃을 수 있지만, <span class="mark">많이 할수록 유리하다. → 한다!</span></p></div>
+</section>
+
+<!-- 7. 기대값 예시 2: 주사위 -->
+<section class="slide">
+  <p class="kicker">기대값 계산해 보기 ② 주사위 던지기</p>
+  <h2>6이 나오면 2,000원! <span class="hl-red">이 게임은 어떨까?</span></h2>
+  <div class="cards c2 layout">
+    <div class="card stat" style="gap:4px"><p style="font-size:24px; font-weight:700">🎲 1~5가 나오면</p><p class="v" style="font-size:56px; color:var(--red-ink)">−1,000원</p><p class="muted">확률 6분의 5</p></div>
+    <div class="card stat" style="gap:4px"><p style="font-size:24px; font-weight:700">🎲 6이 나오면</p><p class="v" style="font-size:56px; color:var(--blue)">+2,000원</p><p class="muted">확률 6분의 1</p></div>
+  </div>
+  <p class="formula" style="font-size:36px; padding:22px 28px">(−1,000원 × 5/6) + (2,000원 × 1/6) = <span class="hl-red">−500원</span></p>
+  <div class="callout"><p style="font-size:24px; line-height:1.6">한 번 던질 때마다 <b>평균 500원을 잃는</b> 게임이다. 100번 던지면 평균 50,000원을 잃는다.<br>따는 금액이 더 커 보여도, <span class="mark">많이 할수록 불리하다. → 안 한다!</span></p></div>
+</section>
+
+<!-- 8. 세 가지 유형 -->
 <section class="slide">
   <p class="kicker">기대값으로 나눈 세 가지 유형</p>
   <h2>넣은 돈보다 <span class="hl-red">덜</span> 돌아오는가, <span class="hl-blue">더</span> 돌아오는가</h2>
@@ -69,7 +124,7 @@
   </div>
 </section>
 
-<!-- 5. Part 1 -->
+<!-- 9. Part 1 -->
 <section class="slide section">
   <div class="bg"></div>
   <p class="part">Part 1</p>
@@ -77,7 +132,7 @@
   <p class="sub">보험과 복권부터 금, 주식, 부동산까지</p>
 </section>
 
-<!-- 6. 보험과 복권 -->
+<!-- 10. 보험과 복권 -->
 <section class="slide">
   <p class="kicker">유형 1 · 기대값에 현저히 미치지 못하는 상품</p>
   <h2>보험과 복권, <span class="hl-red">구조는 비슷하다</span></h2>
@@ -104,7 +159,7 @@
   </div>
 </section>
 
-<!-- 7. 변액보험 -->
+<!-- 11. 변액보험 -->
 <section class="slide">
   <p class="kicker">유형 1 · 신중히 접근해야 할 상품</p>
   <h2>변액보험: <span class="hl-red">출발선이 뒤에 있다</span></h2>
@@ -120,7 +175,7 @@
   </div>
 </section>
 
-<!-- 8. 도박과 환율 -->
+<!-- 12. 도박과 환율 -->
 <section class="slide">
   <p class="kicker">유형 2 · 기대값 수준의 상품</p>
   <h2>도박과 환율: <span class="hl-blue">원금 근처</span>를 맴돈다</h2>
@@ -147,7 +202,7 @@
   </div>
 </section>
 
-<!-- 9. 금 -->
+<!-- 13. 금 -->
 <section class="slide">
   <p class="kicker">유형 3 · 기대값을 상회하는 상품</p>
   <h2>금: <span class="hl-blue">인플레이션을 막아 주는 방패</span></h2>
@@ -164,23 +219,24 @@
   <p class="muted" style="font-size:18px">반면 다이아몬드는 인공 다이아몬드 제조 기술이 발달하면서 가치가 하락하는 추세다.</p>
 </section>
 
-<!-- 10. 주식 -->
+<!-- 14. 주식 -->
 <section class="slide">
   <p class="kicker">유형 3 · 기대값을 상회하는 상품</p>
   <h2>주식: 종목이 아니라 <span class="hl-red">기업을 산다</span></h2>
-  <div class="flow" style="grid-template-columns:1fr 50px 1fr 50px 1fr; margin-top:12px">
+  <div class="flow" style="grid-template-columns:1fr 44px 1.7fr 44px 1fr">
     <div class="card"><strong>자본과 인력</strong><p class="muted">돈과 사람이<br>한곳에 모인다.</p></div>
     <div class="arrow">→</div>
-    <div class="card"><strong>부가가치 창출</strong><p class="muted">구성원들이 함께<br>가치를 만들어 낸다.</p></div>
+    <div class="card" style="background:var(--red); border-color:var(--red); color:#fff; text-align:center; padding:26px 24px; box-shadow:0 10px 26px rgba(224,90,80,.3)"><p style="font-size:20px; font-weight:700">자본주의의 원동력</p><strong style="font-size:42px; line-height:1.2">부가가치 창출</strong><p>사람들이 함께 일해<br>세상에 없던 가치를 만들어 낸다.</p></div>
     <div class="arrow">→</div>
-    <div class="card" style="border-color:var(--red)"><strong>기업 가치 상승</strong><p class="muted">성장하는 기업의 가치는<br>지속적으로 오른다.</p></div>
+    <div class="card"><strong>기업 가치 상승</strong><p class="muted">성장하는 기업의<br>가치는 계속 오른다.</p></div>
   </div>
-  <div class="callout" style="margin-top:12px">
-    <p style="font-size:25px; line-height:1.6">주식을 사는 것은 <b>기업의 소유 지분</b>을 사는 것이다.<br>소액 주주는 경영에 직접 참여하기 어렵고 언제든 팔 수 있어 실감하기 어렵지만,<br><span class="mark">‘기업을 매수한다’는 관점</span>을 유지해야 한다.</p>
+  <p style="font-size:28px; font-weight:700; line-height:1.5; text-align:center">도박은 있는 돈을 나눠 갖지만, <span class="mark">기업은 새로운 가치를 만든다.</span></p>
+  <div class="callout" style="padding:18px 28px">
+    <p style="font-size:23px; line-height:1.55">주식을 사는 것은 <b>기업의 소유 지분</b>을 사는 것, 곧 이 원동력에 올라타는 것이다.<br>소액 주주는 경영에 직접 참여하기 어렵고 언제든 팔 수 있어 실감하기 어렵지만,<br><b>‘기업을 매수한다’는 관점</b>을 유지해야 한다.</p>
   </div>
 </section>
 
-<!-- 11. 주가와 기업 가치: 코스톨라니의 개와 주인 -->
+<!-- 15. 주가와 기업 가치: 코스톨라니의 개와 주인 -->
 <section class="slide" style="gap:14px; padding-top:52px">
   <p class="kicker">주식의 흥미로운 점 · 앙드레 코스톨라니의 비유</p>
   <h2>주가는 <span class="hl-red">개</span>, 기업 가치는 <span class="hl-blue">주인</span>이다</h2>
@@ -230,7 +286,7 @@
   <p class="muted" style="font-size:15px">이해를 돕기 위한 그림이며, 실제 주가 자료가 아니다.</p>
 </section>
 
-<!-- 12. 부동산 -->
+<!-- 16. 부동산 -->
 <section class="slide">
   <p class="kicker">유형 3 · 기대값을 상회하는 상품</p>
   <h2>부동산: 안전하면서 <span class="hl-red">가치도 오르는</span> 독특한 자산</h2>
@@ -242,7 +298,7 @@
   </div>
 </section>
 
-<!-- 13. Part 1 정리 -->
+<!-- 17. Part 1 정리 -->
 <section class="slide">
   <p class="kicker">Part 1 정리</p>
   <h2>자산별 기대값 한눈에 보기</h2>
@@ -258,7 +314,7 @@
   </table>
 </section>
 
-<!-- 14. Part 2 -->
+<!-- 18. Part 2 -->
 <section class="slide section">
   <div class="bg"></div>
   <p class="part">Part 2</p>
@@ -266,7 +322,7 @@
   <p class="sub">전략적인 투자 수단 선택</p>
 </section>
 
-<!-- 15. 부동산의 현실 -->
+<!-- 19. 부동산의 현실 -->
 <section class="slide">
   <p class="kicker">이미 1주택을 보유했다면</p>
   <h2>부동산을 더 사기에는 <span class="hl-red">제약이 크다</span></h2>
@@ -282,13 +338,13 @@
   <div class="callout"><p style="font-size:25px; line-height:1.55"><b>주식은 목돈이 없어도 적은 돈으로 시작할 수 있다.</b><br>그래서 눈을 <span class="mark">주식 시장</span>으로 돌릴 필요가 있다.</p></div>
 </section>
 
-<!-- 16. 국내 vs 해외 -->
+<!-- 20. 국내 vs 해외 -->
 <section class="slide center">
   <p class="lead">국내 주식과 해외 주식, 세금이 다른데 어디에 투자할까?</p>
   <p class="big-statement">세금은 <span class="hl-blue">수익이 났을 때</span> 내는 것.<br><span class="mark">수익성이 높은 시장</span>이 먼저다.</p>
 </section>
 
-<!-- 17. 사람을 봐야 한다 -->
+<!-- 21. 사람을 봐야 한다 -->
 <section class="slide">
   <p class="kicker">투자의 기준</p>
   <p class="big-statement" style="font-size:54px">투자할 때는 <span class="hl-red">사람</span>을 봐야 한다</p>
@@ -299,7 +355,7 @@
   <div class="callout" style="margin-top:8px"><p style="font-size:26px; line-height:1.55">가치를 만드는 것도, 값을 치르고 사는 것도 결국 사람이다.<br>그러니 <span class="mark">사람이 어디로 향하는지</span>부터 보자.</p></div>
 </section>
 
-<!-- 18. 인재의 집결 -->
+<!-- 22. 인재의 집결 -->
 <section class="slide">
   <p class="kicker">주식 투자의 핵심</p>
   <h2>‘<span class="hl-red">인재의 집결</span>’, 인재와 자본은 어디로 향하는가?</h2>
@@ -319,7 +375,7 @@
   </ul>
 </section>
 
-<!-- 19. Part 3 -->
+<!-- 23. Part 3 -->
 <section class="slide section">
   <div class="bg"></div>
   <p class="part">Part 3</p>
@@ -327,7 +383,7 @@
   <p class="sub">무엇을, 어떤 돈으로 살 것인가</p>
 </section>
 
-<!-- 20. 개별주의 한계 -->
+<!-- 24. 개별주의 한계 -->
 <section class="slide">
   <h2>개별주 투자의 한계와 <span class="hl-blue">ETF</span></h2>
   <div class="flow">
@@ -343,7 +399,7 @@
   <p class="quote" style="margin-top:20px">“계란을 한 바구니에 담지 말라”<br><span class="muted" style="font-size:24px">ETF(상장지수펀드)는 분산투자의 원칙을 쉽게 실천하게 해 준다.</span></p>
 </section>
 
-<!-- 21. 대표 ETF -->
+<!-- 25. 대표 ETF -->
 <section class="slide" style="gap:16px">
   <p class="kicker">대표적인 미국 ETF</p>
   <h2>어떤 ETF가 있을까?</h2>
@@ -365,7 +421,7 @@
   <p class="muted" style="font-size:17px">연평균 수익률 기준. 막대의 옅은 부분은 수익률의 범위를 뜻한다. 과거 성과이며 미래 수익을 보장하지 않는다.</p>
 </section>
 
-<!-- 22. 변동성과 수익률 -->
+<!-- 26. 변동성과 수익률 -->
 <section class="slide" style="gap:16px">
   <p class="kicker">변동성과 수익률의 관계</p>
   <h2>더 큰 수익에는 <span class="hl-red">더 큰 흔들림</span>이 따른다</h2>
@@ -388,7 +444,7 @@
   <p class="muted" style="font-size:16px">이해를 돕기 위한 그림이며, 점의 위치는 실제 수치가 아니다.</p>
 </section>
 
-<!-- 23. 자금 성격별 전략 -->
+<!-- 27. 자금 성격별 전략 -->
 <section class="slide">
   <p class="kicker">자금 성격별 운용 전략</p>
   <h2>이 돈을 <span class="hl-red">언제 쓸 것인가?</span></h2>
@@ -414,7 +470,7 @@
   </div>
 </section>
 
-<!-- 24. Part 4 -->
+<!-- 28. Part 4 -->
 <section class="slide section">
   <div class="bg"></div>
   <p class="part">Part 4</p>
@@ -422,7 +478,7 @@
   <p class="sub">심리와 태도, 그리고 실행의 시점</p>
 </section>
 
-<!-- 25. 심리 -->
+<!-- 29. 심리 -->
 <section class="slide center">
   <p class="lead">투자의 성패를 가르는 가장 결정적인 요인은</p>
   <p class="big-statement" style="font-size:54px">상품 선정 이전에<br>투자자의 ‘<span class="hl-red">심리</span>’와 ‘<span class="hl-red">태도</span>’다.</p>
@@ -430,7 +486,7 @@
   <p class="muted" style="font-size:20px">자세한 심리적 대응 전략은 《험난한 장기투자》 참고</p>
 </section>
 
-<!-- 26. 실행의 시점 -->
+<!-- 30. 실행의 시점 -->
 <section class="slide">
   <p class="kicker">실행의 시점</p>
   <h2>완벽한 상품을 찾기보다 <span class="hl-red">하루라도 빨리</span></h2>
@@ -448,7 +504,28 @@
   <p class="big-statement" style="font-size:42px; text-align:center; margin-top:24px">오늘 당장 내딛는 <span class="mark">첫걸음</span>이<br>장기 자산 형성의 가장 강력한 시작점이다.</p>
 </section>
 
-<!-- 27. 마무리 -->
+<!-- 31. 오늘의 정리 -->
+<section class="slide">
+  <p class="kicker">오늘의 정리</p>
+  <h2>오늘은 이 <span class="hl-red">두 가지</span>만 기억하자</h2>
+  <div class="cards c2 layout">
+    <div class="card" style="padding:26px 30px; border-color:var(--blue)">
+      <div class="num" style="background:var(--blue)">1</div>
+      <h3 style="font-size:32px"><span class="hl-blue">기대값이 높은 상품</span>에 투자한다</h3>
+      <p>보험, 복권, 도박, 환율이 아니라<br><b>금, 부동산, 주식</b>처럼 평균적으로 더 돌아오는 곳에 투자한다.</p>
+    </div>
+    <div class="card" style="padding:26px 30px; border-color:var(--red)">
+      <div class="num">2</div>
+      <h3 style="font-size:32px"><span class="hl-red">사람</span>을 봐야 한다</h3>
+      <p>가치를 만드는 것은 결국 사람이다.<br><b>인재와 자본이 모이는 곳</b>, 지금은 미국 시장을 본다.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:8px">
+    <p style="font-size:26px; line-height:1.6"><b>그래서 우리의 선택은?</b><br>인재가 모이는 미국 시장을 <b>지수 추종 ETF</b>로 사서, <span class="mark">하루라도 빨리, 오래 함께 간다.</span></p>
+  </div>
+</section>
+
+<!-- 32. 마무리 -->
 <section class="slide section no-num">
   <div class="bg"></div>
   <h2>고생하셨습니다.</h2>
@@ -456,6 +533,6 @@
 </section>
 
 </div></div>
-<script src="../assets/deck.js?v=2"></script>
+<script src="../assets/deck.js?v=3"></script>
 </body>
 </html>

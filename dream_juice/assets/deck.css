@@ -350,3 +350,7 @@ body.dragging, body.dragging * { user-select: none !important; }
 .timeline .card { padding: 18px 20px; }
 .timeline .yr { font-size: 26px; font-weight: 800; color: var(--red-ink); }
 .timeline p { font-size: 19px; }
+
+/* ---------- 누를 때마다 하나씩 나타나는 개체 ---------- */
+.step { transition: opacity .3s ease; }
+@media screen { body:not(.editing) .step:not(.shown) { opacity: 0; visibility: hidden; } }

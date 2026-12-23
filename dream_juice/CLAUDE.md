@@ -17,13 +17,13 @@ assets/deck.js        슬라이드 엔진(넘기기, 편집, 포인터/펜)
 assets/banner.jpg     드림주스 배너(각 강의 표지에서 사용)
 assets/juice.png      배너에서 주스·사과 그림만 따낸 투명 PNG(첫 화면 헤더)
 lecture0/ lecture1/ lecture2/ lecture4/ lecture5/
-  index.html          강의별 슬라이드(0강 27장, 1강 38장, 2강 34장, 4강 20장, 5강 26장)
+  index.html          강의별 슬라이드(0강 32장, 1강 37장, 2강 34장, 4강 20장, 5강 26장)
   img/                그 강의에서 쓰는 이미지(ASCII 파일명)
 1강/ 2강/ 4강/ 5강/    노션 export 원본. 읽기 전용 자료이므로 수정하지 않는다
 .nojekyll             GitHub Pages의 Jekyll 처리 끄기
 ```
 
-- 0강은 노션이 아니라 사용자가 쓴 글 「자산별 기대값 분석을 통한 투자 전략」을 바탕으로 만들었다. 레버리지 ETF 내용은 사용자 요청으로 뺐다. 이미지 없이 HTML/SVG로만 그린다. 11번의 개와 주인 그림은 SVG 자체 애니메이션(SMIL)이며, 좌표는 미리 계산해 넣은 값이다. deck.js의 `playSvg`가 그 장에 도착할 때마다 처음부터 재생한다.
+- 0강은 노션이 아니라 사용자가 쓴 글 「자산별 기대값 분석을 통한 투자 전략」을 바탕으로 만들었다. 레버리지 ETF 내용은 사용자 요청으로 뺐다. 이미지는 멘토 사진뿐이고 그림은 HTML/SVG로 그린다. 15번의 개와 주인 그림은 SVG 자체 애니메이션(SMIL)이며, 좌표는 미리 계산해 넣은 값이다. deck.js의 `playSvg`가 그 장에 도착할 때마다 처음부터 재생한다.
 - 3강은 사용자가 삭제했으므로 만들지 않는다.
 - 원본 이미지는 한글(NFD) 파일명이라 문제가 생기기 쉽다. 그래서 `lectureN/img/`에 영문 파일명으로 복사해서 쓴다.
 - 링크는 `lecture1/index.html`처럼 파일을 직접 가리킨다. 폴더(`lecture1/`)를 가리키면 로컬에서 파일로 열 때 디렉터리 목록이 보인다.
@@ -37,6 +37,7 @@ lecture0/ lecture1/ lecture2/ lecture4/ lecture5/
   - `class="layout"`인 요소는 투명한 묶음으로 취급하고, 그 자식들을 개체로 본다.
   - `.bg`(배경)는 개체에서 제외한다.
 - 표지는 `.cover`/`.cover-banner`, 구간 표지는 `.section`, 페이지 번호를 숨길 때는 `.no-num`을 쓴다.
+- `class="step"`을 붙인 개체는 "다음"을 누를 때마다 하나씩 나타나고, "이전"을 누르면 하나씩 사라진다. 편집 모드와 인쇄에서는 모두 보인다. 슬라이드의 직계 자식이나 `.layout`의 자식에 붙인다(예: 0강 3번 4행시).
 - 자주 쓰는 컴포넌트(`deck.css`):
   - 글 꾸밈: `.kicker` `.lead` `.muted` `.hl-red` `.hl-blue` `.mark` `.quote` `.big-statement` `.formula` `.stat` `.w5h` `.lbl`
   - 목록·카드: `.rows/.row/.num` `.cards.c2/.c3/.card` `.bullets` `.checks` `.callout` `.flow/.arrow/.solution`
