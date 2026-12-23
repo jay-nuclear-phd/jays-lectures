@@ -116,14 +116,26 @@
   const scale = () => parseFloat(stage.style.getPropertyValue("--k")) || 1;
 
   /* ---------- 이동 ---------- */
+  // 슬라이드 안의 SVG 애니메이션(SMIL)은 그 장에 도착할 때마다 처음부터 재생하고, 떠나면 멈춘다
+  function playSvg(slide, on) {
+    slide.querySelectorAll("svg:not(.ink-layer)").forEach((svg) => {
+      if (!svg.querySelector("animate, animateTransform, animateMotion")) return;
+      if (!on) return svg.pauseAnimations();
+      svg.setCurrentTime(0);
+      svg.unpauseAnimations();
+    });
+  }
+
   function go(i, fromHash) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur && slides[i].classList.contains("active")) return;
     endTextEdit(); select(null);
     slides[cur].classList.remove("active");
+    playSvg(slides[cur], false);
     clearLaser(true);
     cur = i;
     slides[cur].classList.add("active");
+    playSvg(slides[cur], true);
     ui.cur.value = cur + 1;
     ui.tot.textContent = slides.length;
     ui.progress.style.width = ((cur + 1) / slides.length) * 100 + "%";
@@ -668,6 +680,7 @@
   window.addEventListener("resize", fit);
   window.addEventListener("hashchange", () => go(fromHash(), true));
   cur = Math.max(0, Math.min(slides.length - 1, fromHash()));
+  slides.forEach((s, n) => playSvg(s, n === cur));
   slides[cur].classList.add("active");
   ui.cur.value = cur + 1;
   ui.tot.textContent = slides.length;
