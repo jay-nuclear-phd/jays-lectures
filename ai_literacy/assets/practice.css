@@ -1,0 +1,88 @@
+/* ===== 실습형 슬라이드 추가 스타일 (deck.css 다음에 불러온다) ===== */
+:root { --go: #0b8a7f; --go-tint: #e3f5f2; }
+
+/* 실습 장: 초록 띠와 배지로 설명 장과 구분 */
+.slide.practice { background: #f4fbfa; padding: 48px 88px 44px 104px; gap: 16px; }
+.slide.practice h2 { font-size: 40px; }
+.slide.practice > .bg { background: linear-gradient(var(--go), var(--go)) left / 16px 100% no-repeat; }
+.slide.practice .kicker { background: var(--go); color: #fff; }
+
+/* 따라 하기 단계: 누르면 체크된다(이 브라우저에 저장) */
+.do { list-style: none; margin: 0; padding: 0; counter-reset: do; display: flex; flex-direction: column; gap: 10px; }
+.do li {
+  counter-increment: do; position: relative; cursor: pointer;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 20px 12px 70px; font-size: 22px; line-height: 1.45;
+}
+.do li::before {
+  content: counter(do); position: absolute; left: 18px; top: 11px;
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; border: 2.5px solid var(--go); color: var(--go); font-size: 19px; font-weight: 800;
+}
+.do li:hover { border-color: var(--go); }
+.do li:focus-visible { outline: 3px solid var(--go); }
+.do li small { display: block; font-size: 17px; color: var(--ink-soft); }
+.do li.done { background: var(--go-tint); border-color: #a9dcd5; }
+.do li.done::before { content: "✓"; background: var(--go); color: #fff; }
+.do.tight { gap: 7px; }
+.do.tight li { font-size: 20px; padding-top: 9px; padding-bottom: 9px; }
+.do.tight li::before { top: 7px; width: 34px; height: 34px; }
+.do.tight li small { font-size: 17px; }
+.do.c2 { display: grid; grid-template-columns: 1fr 1fr; }
+
+/* 복사해서 붙여 넣는 명령어 */
+.cmdbox { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: #161a26; border-radius: 12px; padding: 12px 14px 12px 18px; }
+.cmdbox .os { font-size: 16px; font-weight: 800; color: #9ff0c9; min-width: 52px; }
+.slide .cmdbox .txt { font-family: var(--mono); font-size: 18px; line-height: 1.45; color: #fff; background: none; padding: 0; overflow-wrap: anywhere; word-break: normal; }
+.copy {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: none; text-align: center; min-width: 74px;
+  font-family: var(--font); font-size: 16px; font-weight: 800; line-height: 1; padding: 10px 14px; border-radius: 9px;
+  background: #ffe27a; color: #1c2233;
+}
+.copy:hover { background: #ffd43b; }
+.copy:focus-visible { outline: 3px solid var(--go); }
+
+/* AI에게 하는 말 */
+.ask { position: relative; background: #fff; border: 2px solid var(--red); border-radius: 16px; padding: 20px 116px 16px 22px; font-size: 21px; line-height: 1.55; }
+.ask::before { content: "AI에게 하는 말"; position: absolute; top: -13px; left: 18px; background: var(--red); color: #fff; font-size: 14px; font-weight: 800; padding: 2px 12px; border-radius: 999px; }
+.ask .txt { white-space: pre-line; }
+.ask .copy { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* 메모 원문 틀 */
+.memo { position: relative; }
+.memo .copy { position: absolute; right: 12px; top: 54px; }
+
+.goal { background: var(--go-tint); border-left: 6px solid var(--go); border-radius: 14px; padding: 14px 22px; font-size: 21px; line-height: 1.5; }
+.goal b:first-child { color: var(--go); }
+
+/* 4주 지도 */
+.map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.map .card { padding: 20px; gap: 8px; }
+.map .card h3 { font-size: 23px; }
+.map .card p { font-size: 18px; line-height: 1.5; }
+.map .card .wk { font-size: 16px; font-weight: 800; color: var(--red-ink); }
+.map .card.now { border: 3px solid var(--red); background: #f1f3fe; }
+
+/* 실습 타이머 (발표 화면 위, 슬라이드 밖) */
+.ptimer {
+  position: fixed; right: 20px; top: 18px; z-index: 58; display: none; align-items: center; gap: 4px;
+  background: #0b8a7f; color: #fff; border-radius: 999px; padding: 6px 8px 6px 18px; font-family: var(--font);
+  box-shadow: 0 6px 20px rgba(0,0,0,.22); user-select: none;
+}
+.ptimer.show { display: flex; }
+.ptimer .t { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.ptimer button { all: unset; cursor: pointer; font-size: 15px; font-weight: 700; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.18); }
+.ptimer button:hover { background: rgba(255,255,255,.32); }
+.ptimer button:focus-visible { outline: 2px solid #fff; }
+.ptimer.over { background: var(--warn); }
+@media (max-width: 900px) { .ptimer { right: 8px; top: 8px; padding: 3px 5px 3px 12px; } .ptimer .t { font-size: 18px; } .ptimer button { font-size: 13px; padding: 6px 9px; } }
+@media print { .ptimer { display: none !important; } .copy { display: none; } }
+body.editing .ptimer { display: none; }
+.ask.plain::before { content: "채팅창에 붙여 넣기"; background: var(--go); } .ask.plain { border-color: var(--go); }
+
+/* deck.css 보정 */
+:root { --mono: "JetBrains Mono", "D2Coding", Consolas, "SF Mono", Menlo, "Pretendard Variable", Pretendard, "Malgun Gothic", monospace; } /* 한글이 비트맵 글꼴로 뭉개지지 않게 */
+.row b b, .rows.tight .row span b { display: inline; font-size: inherit; }
+.slide :not(.cmdbox) > code { white-space: nowrap; }
+.do a, .slide.practice p a { color: var(--go); }
+.md-pair { margin-bottom: 26px; } /* '내가 쓴 글' 이름표 높이만큼 아래가 넘치던 것 */

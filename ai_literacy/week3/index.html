@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3주차 · Git과 GitHub, 내 홈페이지 | AI 문맹탈출</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/deck.css?v=1">
+<link rel="stylesheet" href="../assets/practice.css?v=1">
+</head>
+<body data-deck="ai-literacy-week3">
+<div class="deck"><div class="stage">
+
+<!-- 표지 -->
+<section class="slide cover no-num">
+  <div class="bg"></div>
+  <p class="eyebrow">AI 문맹탈출 · 3주차</p>
+  <h1>세상에 공개하다<br>GitHub와 내 홈페이지</h1>
+  <p class="sub">오늘 수업이 끝나면 내 이름의 주소가 생깁니다</p>
+  <p class="prompt-line">https://나.github.io/homepage <span class="cursor"></span></p>
+</section>
+
+<!-- 오늘의 결과물 -->
+<section class="slide">
+  <p class="kicker">오늘의 결과물</p>
+  <h2>누구나 들어올 수 있는 <span class="hl-blue">내 홈페이지</span></h2>
+  <div class="two layout" style="grid-template-columns: 1.15fr 1fr; gap:32px; align-items:center">
+  <table class="tbl">
+    <tr><th>시간</th><th>할 일</th></tr>
+    <tr><td>0~10분</td><td>Git 설치 시작, 과제 나눔</td></tr>
+    <tr><td>10~20분</td><td>Git과 GitHub, 가입하기</td></tr>
+    <tr><td><b>20~50분</b></td><td><b>홈페이지 만들고 공개하기</b></td></tr>
+    <tr><td>50~60분</td><td>발표 안내, 질문</td></tr>
+  </table>
+    <div class="shot-frame"><div class="addr">🔒 <span>내아이디.github.io/homepage</span></div><div style="background:linear-gradient(120deg,#1b2150,#4f5bd5); color:#fff; padding:44px 30px"><p style="font-size:34px; font-weight:800">안녕하세요, 홍길동입니다</p><p style="font-size:19px; margin-top:10px; color:#d9ddff">산책과 추리 소설을 좋아합니다</p></div><div style="background:#fff; padding:22px 30px; font-size:18px; line-height:1.7">소개 · 좋아하는 것 · 올해의 목표</div></div>
+  </div>
+</section>
+
+<!-- 실습 1 -->
+<section class="slide practice" data-min="3" style="gap:13px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 1 · 3분</p>
+  <h2>먼저 <span class="hl-blue">Git 설치</span>를 걸어 둡니다</h2>
+  <p class="lead" style="font-size:22px">시간이 걸리는 일이라 먼저 시작합니다. VS Code에서 <b>터미널 → 새 터미널</b>을 열고 붙여 넣으세요.</p>
+  <div class="cmdbox"><span class="os">윈도우</span><code class="txt">winget install --id Git.Git -e --source winget</code><button class="copy" type="button">복사</button></div>
+  <div class="cmdbox"><span class="os">맥</span><code class="txt">xcode-select --install</code><button class="copy" type="button">복사</button></div>
+  <ol class="do tight">
+    <li>허락을 묻는 창이 나오면 <b>예</b> 또는 <b>설치</b> 누르기<small>윈도우에서 약관 동의를 물으면 <code>Y</code>를 쓰고 <span class="kbd">Enter</span></small></li>
+    <li>설치되는 동안 과제 이야기 나누기<small>맥은 10분 넘게 걸릴 수 있어요. 창을 닫지 마세요</small></li>
+    <li>끝나면 <b>VS Code를 완전히 껐다 켜고</b> 확인하기</li>
+  </ol>
+  <div class="cmdbox"><span class="os">확인</span><code class="txt">git --version</code><button class="copy" type="button">복사</button></div>
+  <p class="muted" style="font-size:18px">윈도우에서 winget이 안 되면 <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">git-scm.com/install/windows</a>에서 받아 <b>Next</b>만 눌러 설치하세요.</p>
+</section>
+
+<!-- 과제 나눔 -->
+<section class="slide">
+  <p class="kicker">지난주 과제 나눔</p>
+  <h2>AI가 다듬은 소개글, <span class="hl-blue">어땠나요?</span></h2>
+  <div class="rows">
+    <div class="row"><span class="num">1</span><div><b>마음에 든 문장은?</b><span>채팅창에 한 줄만 붙여 넣어 주세요</span></div></div>
+    <div class="row"><span class="num">2</span><div><b>“이건 내 말투가 아닌데” 싶은 곳은?</b><span>어떻게 고쳐 달라고 했는지도 함께</span></div></div>
+    <div class="row"><span class="num">3</span><div><b>AI가 지어낸 내용은 없었나요?</b><span>공개하기 전에 꼭 찾아내야 할 것입니다</span></div></div>
+  </div>
+</section>
+
+<!-- 버전 -->
+<section class="slide">
+  <p class="kicker">이런 폴더, 있으시죠?</p>
+  <h2>마지막은 <span class="hl-warn">언제나 마지막이 아닙니다</span></h2>
+  <div class="two layout" style="gap:40px; align-items:center">
+    <div class="filelist"><div><span class="ico"></span>보고서.docx</div><div><span class="ico"></span>보고서_최종.docx</div><div><span class="ico"></span>보고서_진짜최종.docx</div><div><span class="ico"></span>보고서_진짜최종_수정2.docx</div></div>
+    <div class="stack" style="gap:20px"><p class="big-statement" style="font-size:40px">Git은 게임의<br><span class="hl-blue">세이브 포인트</span>입니다</p><p class="lead">파일은 하나만 두고, <b>언제 무엇을 바꿨는지</b> 기록합니다. 잘못되면 저장한 곳으로 돌아갑니다.</p></div>
+  </div>
+</section>
+
+<!-- 세 단어 -->
+<section class="slide">
+  <p class="kicker">오늘 쓸 말은 세 개뿐</p>
+  <h2>저장소, 커밋, <span class="hl-blue">푸시</span></h2>
+  <div class="cards c3">
+    <div class="card"><span class="emoji">📁</span><h3>저장소</h3><p>변경 기록이 함께 담긴 <b>프로젝트 폴더</b></p></div>
+    <div class="card"><span class="emoji">💾</span><h3>커밋</h3><p>한 줄 메모를 붙인 <b>세이브 포인트</b></p></div>
+    <div class="card"><span class="emoji">🚀</span><h3>푸시</h3><p>내 컴퓨터의 기록을 <b>인터넷으로 올리기</b></p></div>
+  </div>
+  <div class="callout"><p style="font-size:23px; line-height:1.65"><b>Git</b>은 내 컴퓨터에서 기록하는 <b>도구</b>,<br><b>GitHub</b>는 그 기록을 올려 두는 <b>인터넷 창고</b>입니다. 이 창고가 <span class="mark">무료로 홈페이지도 열어 줍니다</span>.</p></div>
+</section>
+
+<!-- 실습 2 -->
+<section class="slide practice" data-min="5" style="gap:15px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 2 · 5분</p>
+  <h2>GitHub <span class="hl-blue">가입하고 이름 알려 주기</span></h2>
+  <ol class="do tight">
+    <li><a href="https://github.com/signup" target="_blank" rel="noopener"><b>github.com/signup</b></a>에서 가입하기<small>아이디(Username)가 <b>홈페이지 주소</b>가 됩니다. 영어로, 짧게!</small></li>
+    <li>메일로 온 확인 번호 입력하기<small>메일이 안 보이면 스팸함을 확인하세요</small></li>
+    <li>Git에게 내 이름 알려 주기<small>아래 두 줄을 붙여 넣되 <b>내아이디</b>를 내 GitHub 아이디로 바꾸기</small></li>
+  </ol>
+  <div class="cmdbox"><span class="os">이름</span><code class="txt">git config --global user.name "내아이디"</code><button class="copy" type="button">복사</button></div>
+  <div class="cmdbox"><span class="os">메일</span><code class="txt">git config --global user.email "내아이디@users.noreply.github.com"</code><button class="copy" type="button">복사</button></div>
+  <p class="goal"><b>되면 성공</b> 아무 말 없이 다음 줄이 나옵니다. 터미널에서는 조용하면 성공이에요.</p>
+  <p class="muted" style="font-size:18px">커밋에는 메일 주소가 함께 기록되어 공개됩니다. 그래서 진짜 메일 대신 GitHub의 <b>가림용 주소</b>를 씁니다.</p>
+</section>
+
+<!-- 실습 3 -->
+<section class="slide practice" data-min="3">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 3 · 3분</p>
+  <h2>홈페이지 <span class="hl-blue">재료 폴더</span> 만들기</h2>
+  <ol class="do">
+    <li>바탕 화면에 새 폴더 <b>homepage</b> 만들기<small>영어 소문자로! 주소의 일부가 됩니다</small></li>
+    <li><b>내서재-연습</b>에서 <b>소개글.md</b>를 복사해 넣기<small>과제를 못 했다면 자기소개.md를 넣어도 됩니다</small></li>
+    <li>쓰고 싶은 사진이 있으면 1~2장 넣기<small>이름은 <code>photo.jpg</code>처럼 영어로. 없어도 괜찮아요</small></li>
+    <li>VS Code에서 <b>파일 → 폴더 열기</b> → <b>homepage</b><small>서재 전체가 아니라 이 폴더만 인터넷에 올립니다</small></li>
+  </ol>
+  <p class="goal"><b>되면 성공</b> 왼쪽 목록에 <b>HOMEPAGE</b>와 소개글.md가 보입니다.</p>
+</section>
+
+<!-- 실습 4 -->
+<section class="slide practice" data-min="8" style="gap:18px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 4 · 8분</p>
+  <h2>AI에게 <span class="hl-blue">홈페이지 부탁하기</span></h2>
+  <div class="ask"><div class="txt">소개글.md를 읽고 나를 소개하는 한 페이지짜리 홈페이지를 만들어 줘.
+- 파일 이름은 index.html, 이 파일 하나로 완성해 줘
+- 분위기는 차분하고 따뜻하게, 휴대폰에서도 잘 보이게
+- 폴더에 사진이 있으면 넣고, 없으면 사진 없이 만들어 줘
+- 소개글에 없는 사실은 지어내지 말고, 먼저 어떻게 만들지 짧게 알려 주고, 내가 좋다고 하면 시작해 줘</div><button class="copy" type="button">복사</button></div>
+  <ol class="do tight">
+    <li>터미널을 열고 내 AI 켜기: <code>agy</code> 또는 <code>claude</code>, <code>codex</code></li>
+    <li>위 부탁을 붙여 넣고, <b>분위기</b>를 내 취향대로 바꾸기<small>예) 밝고 경쾌하게 / 오래된 도서관처럼 / 단정한 이력서처럼</small></li>
+    <li>계획을 읽고 “좋아, 시작해 줘”라고 답하기<small>파일을 만들어도 되냐고 물으면 이름을 확인하고 <b>예</b></small></li>
+  </ol>
+  <p class="goal"><b>되면 성공</b> 왼쪽 목록에 <b>index.html</b>이 생겼습니다.</p>
+</section>
+
+<!-- 실습 5 -->
+<section class="slide practice" data-min="4" style="gap:20px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 5 · 4분</p>
+  <h2>보고, 말하고, <span class="hl-blue">다시 보기</span></h2>
+  <ol class="do">
+    <li><b>homepage</b> 폴더에서 <b>index.html</b>을 더블클릭<small>아직 나만 볼 수 있는 시사회입니다</small></li>
+    <li>마음에 안 드는 곳 <b>하나만</b> 골라 AI에게 말하기</li>
+    <li>브라우저에서 새로고침 <span class="kbd">F5</span> · 맥 <span class="kbd">⌘</span>+<span class="kbd">R</span></li>
+  </ol>
+  <div class="ask"><div class="txt">제목 글씨가 너무 커. 조금 줄이고, 배경은 연한 초록색으로 바꿔 줘</div><button class="copy" type="button">복사</button></div>
+  <div class="ask"><div class="txt">‘좋아하는 것’을 카드 모양으로 나란히 보여 줘</div><button class="copy" type="button">복사</button></div>
+  <p class="lead" style="font-size:22px">오늘은 완벽하지 않아도 됩니다. <b>공개부터 하고</b> 일주일 동안 다듬습니다.</p>
+</section>
+
+<!-- 실습 6 -->
+<section class="slide practice" data-min="2" style="gap:20px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 6 · 2분</p>
+  <h2>올리기 전 <span class="hl-blue">개인정보 점검</span></h2>
+  <ol class="do tight">
+    <li>전화번호, 집 주소, 주민등록번호가 없다</li>
+    <li>가족이나 다른 사람의 이름과 얼굴을 허락 없이 넣지 않았다</li>
+    <li>사진에 명찰, 차 번호판, 집 주변이 보이지 않는다</li>
+    <li><b>homepage</b> 폴더 안에 공개하면 안 되는 파일이 없다</li>
+    <li>AI가 지어낸 경력이나 숫자가 없다</li>
+  </ol>
+  <div class="ask"><div class="txt">이 폴더의 모든 파일을 읽고, 인터넷에 공개하면 안 될 것 같은 개인정보가 있는지 찾아서 알려 줘. 고치지는 마</div><button class="copy" type="button">복사</button></div>
+  <div class="callout" style="padding:14px 24px"><p style="font-size:21px">폴더의 파일은 <b>화면에 안 보여도 모두 공개</b>됩니다. 한 번 올린 것은 지워도 기록에 남으니 <span class="mark">지금 확인</span>하세요.</p></div>
+</section>
+
+<!-- 실습 7 -->
+<section class="slide practice" data-min="4" style="gap:18px">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 7 · 4분</p>
+  <h2>첫 <span class="hl-blue">세이브 포인트</span> 만들기: 커밋</h2>
+  <ol class="do">
+    <li>왼쪽 아이콘에서 <b>소스 제어</b>(가지 모양) 누르기<small><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">G</span> · 맥 <span class="kbd">Control</span>+<span class="kbd">Shift</span>+<span class="kbd">G</span></small></li>
+    <li><b>리포지토리 초기화</b>(Initialize Repository) 누르기<small>이제 homepage 폴더가 Git 저장소가 됩니다</small></li>
+    <li>위쪽 칸에 메모 쓰기: <b>홈페이지 첫 버전</b><small>나중에 봐도 알 수 있는 한 줄</small></li>
+    <li><b>커밋</b>(Commit) 버튼 누르기<small>“모두 스테이징해서 커밋할까요?”라고 물으면 <b>예</b></small></li>
+  </ol>
+  <p class="goal"><b>되면 성공</b> 변경 목록이 비고, 버튼이 <b>Branch 게시</b>(Publish Branch)로 바뀌었습니다.</p>
+  <p class="muted" style="font-size:18px">버튼 이름은 버전에 따라 조금 다를 수 있습니다. ‘초기화’ 버튼이 없다면 Git 설치 뒤 VS Code를 껐다 켰는지 확인하세요.</p>
+</section>
+
+<!-- 실습 8 -->
+<section class="slide practice" data-min="3">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 8 · 3분</p>
+  <h2>GitHub에 <span class="hl-blue">올리기</span>: 푸시</h2>
+  <ol class="do">
+    <li><b>Branch 게시</b>(Publish Branch) 누르기</li>
+    <li>GitHub로 로그인하겠냐고 물으면 <b>허용</b><small>브라우저가 열리면 로그인 → 승인(Authorize) → VS Code로 돌아오기</small></li>
+    <li>위쪽 목록에서 <b class="hl-warn">public</b> 저장소 고르기<small><code>private</code>을 고르면 무료 계정에서는 홈페이지를 열 수 없어요</small></li>
+    <li>오른쪽 아래 알림에서 <b>GitHub에서 열기</b> 누르기<small>알림을 놓쳤다면 <code>github.com/내아이디/homepage</code></small></li>
+  </ol>
+  <p class="goal"><b>되면 성공</b> GitHub 화면에 <b>index.html</b>과 <b>소개글.md</b>가 보이고, 이름 옆에 <b>Public</b>이라고 적혀 있습니다.</p>
+</section>
+
+<!-- 실습 9 -->
+<section class="slide practice" data-min="4">
+  <div class="bg"></div>
+  <p class="kicker">직접 해 보기 9 · 4분</p>
+  <h2>홈페이지 <span class="hl-blue">문 열기</span>: GitHub Pages</h2>
+  <div class="two layout" style="grid-template-columns: 1.35fr 1fr; gap:26px; align-items:start">
+  <ol class="do tight">
+    <li>저장소 위쪽 메뉴에서 <b>Settings</b><small>안 보이면 <b>···</b> 안에 있어요</small></li>
+    <li>왼쪽 메뉴에서 <b>Pages</b></li>
+    <li>Source가 <b>Deploy from a branch</b>인지 확인</li>
+    <li>Branch를 <b>main</b>으로, 폴더는 <b>/ (root)</b><small><code>None</code>이라고 적힌 칸을 누르면 고를 수 있어요</small></li>
+    <li><b>Save</b> 누르고 1~2분 뒤 새로고침<small>길면 10분쯤 걸리기도 합니다</small></li>
+  </ol>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Settings › Pages</span></div><div class="body" style="font-size:18px; line-height:1.6; display:flex; flex-direction:column; gap:12px"><b style="font-size:21px">Build and deployment</b><div>Source<br><span class="chip">Deploy from a branch ▾</span></div><div>Branch<br><span class="chip">main ▾</span> <span class="chip">/ (root) ▾</span> <span class="chip teal">Save</span></div></div></div>
+  </div>
+  <p class="goal"><b>되면 성공</b> Pages 화면 위쪽에 <code>https://내아이디.github.io/homepage/</code> 주소가 나타납니다.</p>
+</section>
+
+<!-- 축하 -->
+<section class="slide">
+  <p class="kicker">🎉 축하합니다</p>
+  <h2>이제 <span class="hl-blue">주소를 보내면</span> 누구나 볼 수 있습니다</h2>
+  <ol class="do">
+    <li>내 홈페이지 주소를 <b>단톡방에 올리기</b><small><code>https://내아이디.github.io/homepage/</code></small></li>
+    <li><b>휴대폰으로</b> 열어 보기<small>휴대폰으로 들어오는 분이 많습니다</small></li>
+    <li>다른 분의 홈페이지 두 곳에 들어가 한마디 남기기</li>
+  </ol>
+  <div class="callout"><p style="font-size:23px; line-height:1.6">오늘 코드를 한 줄도 직접 쓰지 않았습니다.<br>대신 <b>원하는 것을 말하고, 확인하고, 결정</b>했습니다. 그게 AI와 일하는 방법입니다.</p></div>
+</section>
+
+<!-- 반복 -->
+<section class="slide">
+  <p class="kicker">고치고 싶을 때마다</p>
+  <h2>이 <span class="hl-blue">네 박자</span>만 기억하세요</h2>
+  <div class="map">
+    <div class="card"><span class="emoji">💬</span><h3>1. 부탁</h3><p>AI에게 고칠 점을 말한다</p></div>
+    <div class="card"><span class="emoji">👀</span><h3>2. 확인</h3><p>index.html을 새로고침해서 본다</p></div>
+    <div class="card"><span class="emoji">💾</span><h3>3. 커밋</h3><p>한 줄 메모를 쓰고 저장한다</p></div>
+    <div class="card"><span class="emoji">🚀</span><h3>4. 푸시</h3><p><b>변경 내용 동기화</b>(Sync Changes)를 누른다</p></div>
+  </div>
+  <p class="lead" style="font-size:23px">1~2분 뒤 홈페이지에 반영됩니다. 익숙해지면 3번과 4번도 AI에게 맡길 수 있어요.</p>
+  <div class="ask"><div class="txt">지금까지 바꾼 내용을 확인하고, 알기 쉬운 메모를 붙여 커밋하고 푸시해 줘</div><button class="copy" type="button">복사</button></div>
+</section>
+
+<!-- 막혔을 때 -->
+<section class="slide">
+  <p class="kicker">막혔을 때</p>
+  <h2>자주 막히는 곳 <span class="hl-blue">5가지</span></h2>
+  <table class="tbl">
+    <tr><th>이런 일이 생기면</th><th>이렇게 하세요</th></tr>
+    <tr><td>커밋할 때 이름과 메일을 설정하라고 나와요</td><td>직접 해 보기 2의 <code>git config</code> 두 줄을 다시 입력</td></tr>
+    <tr><td>private으로 올려 버렸어요</td><td>저장소 Settings 맨 아래 <b>Change visibility</b> → <b>Public</b></td></tr>
+    <tr><td>주소를 열면 404가 나와요</td><td>조금 더 기다리기 → 파일 이름이 <code>index.html</code>인지, Branch가 main인지 확인</td></tr>
+    <tr><td>고쳤는데 옛날 화면이 보여요</td><td>푸시했는지 확인 → <span class="kbd">Ctrl</span>+<span class="kbd">F5</span> (맥 <span class="kbd">⌘</span>+<span class="kbd">Shift</span>+<span class="kbd">R</span>)</td></tr>
+    <tr><td>홈페이지가 엉망이 됐어요</td><td>AI에게 “마지막 커밋 상태로 되돌려 줘”</td></tr>
+  </table>
+</section>
+
+<!-- 오늘 한 일 -->
+<section class="slide">
+  <p class="kicker">오늘 한 일 확인</p>
+  <h2>이만큼 <span class="hl-blue">해냈습니다</span></h2>
+  <ol class="do">
+    <li>Git을 설치하고 GitHub에 가입했다</li>
+    <li>AI에게 부탁해 홈페이지를 만들었다</li>
+    <li>공개하기 전에 개인정보를 점검했다</li>
+    <li>커밋하고 GitHub에 올렸다</li>
+    <li>내 홈페이지 주소가 생겼다</li>
+  </ol>
+</section>
+
+<!-- 과제 -->
+<section class="slide" style="gap:20px; padding-top:48px">
+  <p class="kicker">다음 주까지</p>
+  <h2>홈페이지 다듬고 <span class="hl-blue">5분 발표</span> 준비하기</h2>
+  <div class="rows tight">
+    <div class="row"><span class="num">1</span><div><b>홈페이지를 <b>세 번 이상</b> 고치고 푸시하기</b><span>부탁 → 확인 → 커밋 → 푸시. 커밋 기록이 세 개 넘게 쌓이면 성공!</span></div></div>
+    <div class="row"><span class="num">2</span><div><b>발표 메모 쓰기</b><span>무엇을 만들었나, AI에게 어떻게 부탁했나, 어디서 막혔나</span></div></div>
+    <div class="row"><span class="num">3</span><div><b>홈페이지 주소를 수업 전까지 단톡방에 올리기</b><span>완성하지 못했어도 괜찮습니다. 막힌 이야기도 훌륭한 발표예요.</span></div></div>
+  </div>
+  <div class="ask"><div class="txt">다음 주에 이 홈페이지를 5분 동안 발표해. 커밋 기록과 파일을 보고, 무엇을 만들고 어떻게 고쳐 왔는지 발표 메모를 발표.md로 써 줘. 모르는 것은 지어내지 말고 나에게 물어봐 줘</div><button class="copy" type="button">복사</button></div>
+  <p class="muted" style="font-size:18px"><code>발표.md</code>를 올리고 싶지 않으면 커밋하기 전에 다른 폴더로 옮겨 두세요.</p>
+</section>
+
+<!-- 다음 시간 · 4주차 -->
+<section class="slide section">
+  <div class="bg"></div>
+  <p class="part">다음 시간 · 4주차</p>
+  <h2>나누며 완성하다</h2>
+  <p class="sub">내가 만든 홈페이지를 소개하는 발표회</p>
+</section>
+
+</div></div>
+<script src="../assets/deck.js?v=1"></script>
+<script src="../assets/practice.js?v=1"></script>
+</body>
+</html>
